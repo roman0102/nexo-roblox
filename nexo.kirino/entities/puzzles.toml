@@ -1,0 +1,541 @@
+# Nexo — Universal 3-to-5-Node CAPTCHA Knowledge Packs (Single Source of Truth)
+# Swap or add any subject (Shanghai Grade-7 English, TOEFL, Shanghainese, JLPT, Coding...)
+# without touching a single line of Roblox Luau code!
+#
+# Tip / 试试看: Raise any puzzle's speed_boost to 90 and run `kirino verify` to see E01 catch it!
+
+# ============================================================================
+# PACK 1: sh_g7_en — 上海初一英语语法完整战役（18 题 · 3连线 / 4连线 / 5连线）
+# ============================================================================
+
+[[puzzle]]
+id = "shg7_t1_present_3sg"
+name = "一般现在时三单 · 每日上学"
+pack_id = "sh_g7_en"
+pack_label = "上海初一英语语法"
+tier = 1
+level = 1
+rarity = "common"
+element = "volt"
+chain_len = 3
+prompt = "3连线 · 她每天走路上学（躲开错误动词！）"
+nodes = ["She", "walks", "walk", "to school"]
+answer_chain = ["She", "walks", "to school"]
+hint = "主语 She 是第三人称单数，一般现在时动词加 -s → She walks to school."
+time_limit = 9.0
+speed_boost = 16.0
+knockback = 24.0
+gold_reward = 25
+computed_power = "chain_len * 16 + speed_boost * 1.2 + knockback * 0.6"
+
+[[puzzle]]
+id = "shg7_t1_there_be"
+name = "There be 句型 · 桌上有一本书"
+pack_id = "sh_g7_en"
+pack_label = "上海初一英语语法"
+tier = 1
+level = 1
+rarity = "common"
+element = "volt"
+chain_len = 3
+prompt = "3连线 · 有一本书（注意单复数！）"
+nodes = ["There", "is", "are", "a book"]
+answer_chain = ["There", "is", "a book"]
+hint = "a book 是可数名词单数，There be 句型必须用 There is a book."
+time_limit = 9.0
+speed_boost = 16.0
+knockback = 24.0
+gold_reward = 25
+computed_power = "chain_len * 16 + speed_boost * 1.2 + knockback * 0.6"
+
+[[puzzle]]
+id = "shg7_t1_prep_good"
+name = "介词搭配 · 汤姆擅长数学"
+pack_id = "sh_g7_en"
+pack_label = "上海初一英语语法"
+tier = 1
+level = 1
+rarity = "common"
+element = "frost"
+chain_len = 3
+prompt = "3连线 · 汤姆擅长数学（注意介词！）"
+nodes = ["Tom is", "good at", "good in", "math"]
+answer_chain = ["Tom is", "good at", "math"]
+hint = "固定搭配“擅长”是 be good at，不能用 good in！"
+time_limit = 9.0
+speed_boost = 16.0
+knockback = 24.0
+gold_reward = 25
+computed_power = "chain_len * 16 + speed_boost * 1.2 + knockback * 0.6"
+
+[[puzzle]]
+id = "shg7_t1_modal_mustnt"
+name = "情态动词 · 禁止践踏"
+pack_id = "sh_g7_en"
+pack_label = "上海初一英语语法"
+tier = 1
+level = 1
+rarity = "common"
+element = "ember"
+chain_len = 3
+prompt = "3连线 · 我们禁止在这里行走"
+nodes = ["We", "mustn't", "needn't", "walk here"]
+answer_chain = ["We", "mustn't", "walk here"]
+hint = "mustn't 表示“禁止、不许”；needn't 意思是“不必”。"
+time_limit = 9.0
+speed_boost = 16.0
+knockback = 24.0
+gold_reward = 25
+computed_power = "chain_len * 16 + speed_boost * 1.2 + knockback * 0.6"
+
+[[puzzle]]
+id = "shg7_t1_prep_time"
+name = "时间介词 · 周一早上见面"
+pack_id = "sh_g7_en"
+pack_label = "上海初一英语语法"
+tier = 1
+level = 1
+rarity = "common"
+element = "frost"
+chain_len = 3
+prompt = "3连线 · 周一早上见我（注意具体某一天的早上！）"
+nodes = ["Meet me", "on", "in", "Monday morning"]
+answer_chain = ["Meet me", "on", "Monday morning"]
+hint = "具体某一天的上午/下午/晚上前必须用介词 on，不是 in！"
+time_limit = 9.0
+speed_boost = 16.0
+knockback = 24.0
+gold_reward = 25
+computed_power = "chain_len * 16 + speed_boost * 1.2 + knockback * 0.6"
+
+[[puzzle]]
+id = "shg7_t1_freq_adv"
+name = "频度副词 · 从不迟到"
+pack_id = "sh_g7_en"
+pack_label = "上海初一英语语法"
+tier = 1
+level = 1
+rarity = "common"
+element = "volt"
+chain_len = 3
+prompt = "3连线 · 他从不迟到（别重复否定！）"
+nodes = ["He is", "never", "isn't", "late"]
+answer_chain = ["He is", "never", "late"]
+hint = "never 本身表否定，放在 be 动词后：He is never late."
+time_limit = 9.0
+speed_boost = 16.0
+knockback = 24.0
+gold_reward = 25
+computed_power = "chain_len * 16 + speed_boost * 1.2 + knockback * 0.6"
+
+# --- Zone 2: 4-Link Gates (Tier 2 · 5 nodes incl. 1 trap) ---
+
+[[puzzle]]
+id = "shg7_t2_excl_what"
+name = "What 感叹句 · 美好的一天"
+pack_id = "sh_g7_en"
+pack_label = "上海初一英语语法"
+tier = 2
+level = 2
+rarity = "rare"
+element = "ember"
+chain_len = 4
+prompt = "4连线 · 感叹句：多么美好的一天啊！"
+nodes = ["What", "How", "a", "wonderful", "day!"]
+answer_chain = ["What", "a", "wonderful", "day!"]
+hint = "中心词是单数可数名词 day，感叹句用 What + a/an + adj. + n.！"
+time_limit = 10.5
+speed_boost = 22.0
+knockback = 32.0
+gold_reward = 40
+computed_power = "chain_len * 16 + speed_boost * 1.2 + knockback * 0.6"
+
+[[puzzle]]
+id = "shg7_t2_excl_how"
+name = "How 感叹句 · 跑得真快"
+pack_id = "sh_g7_en"
+pack_label = "上海初一英语语法"
+tier = 2
+level = 2
+rarity = "rare"
+element = "ember"
+chain_len = 4
+prompt = "4连线 · 感叹句：他跑得多快啊！"
+nodes = ["How", "What", "fast", "he", "runs!"]
+answer_chain = ["How", "fast", "he", "runs!"]
+hint = "中心词是副词 fast，用 How + adj./adv. + 主语 + 谓语！"
+time_limit = 10.5
+speed_boost = 22.0
+knockback = 32.0
+gold_reward = 40
+computed_power = "chain_len * 16 + speed_boost * 1.2 + knockback * 0.6"
+
+[[puzzle]]
+id = "shg7_t2_look_forward"
+name = "动名词搭配 · 期待见面"
+pack_id = "sh_g7_en"
+pack_label = "上海初一英语语法"
+tier = 2
+level = 2
+rarity = "rare"
+element = "frost"
+chain_len = 4
+prompt = "4连线 · 我期待见到你（注意 to 后面！）"
+nodes = ["I look", "forward", "to", "seeing you", "see you"]
+answer_chain = ["I look", "forward", "to", "seeing you"]
+hint = "look forward to 中 to 是介词，必须接动名词 seeing you！"
+time_limit = 10.5
+speed_boost = 22.0
+knockback = 32.0
+gold_reward = 40
+computed_power = "chain_len * 16 + speed_boost * 1.2 + knockback * 0.6"
+
+[[puzzle]]
+id = "shg7_t2_it_takes"
+name = "It takes 句型 · 花费时间"
+pack_id = "sh_g7_en"
+pack_label = "上海初一英语语法"
+tier = 2
+level = 2
+rarity = "rare"
+element = "volt"
+chain_len = 4
+prompt = "4连线 · 完成它花了我一小时"
+nodes = ["It takes", "me", "an hour", "to finish", "finishing"]
+answer_chain = ["It takes", "me", "an hour", "to finish"]
+hint = "固定句型：It takes sb. some time to do sth.（接不定式 to finish）。"
+time_limit = 10.5
+speed_boost = 22.0
+knockback = 32.0
+gold_reward = 40
+computed_power = "chain_len * 16 + speed_boost * 1.2 + knockback * 0.6"
+
+[[puzzle]]
+id = "shg7_t2_would_rather"
+name = "would rather · 宁愿留在家"
+pack_id = "sh_g7_en"
+pack_label = "上海初一英语语法"
+tier = 2
+level = 2
+rarity = "rare"
+element = "frost"
+chain_len = 4
+prompt = "4连线 · 我宁愿待在家里"
+nodes = ["I would", "rather", "stay", "to stay", "at home"]
+answer_chain = ["I would", "rather", "stay", "at home"]
+hint = "would rather 后直接接动词原形 stay，绝不加 to！"
+time_limit = 10.5
+speed_boost = 22.0
+knockback = 32.0
+gold_reward = 40
+computed_power = "chain_len * 16 + speed_boost * 1.2 + knockback * 0.6"
+
+[[puzzle]]
+id = "shg7_t2_present_perf"
+name = "现在完成时 · 从未去过"
+pack_id = "sh_g7_en"
+pack_label = "上海初一英语语法"
+tier = 2
+level = 2
+rarity = "rare"
+element = "volt"
+chain_len = 4
+prompt = "4连线 · 她从未去过北京（been vs gone！）"
+nodes = ["She has", "never", "been to", "gone to", "Beijing"]
+answer_chain = ["She has", "never", "been to", "Beijing"]
+hint = "have been to 表“去过某地（经历）”；gone to 表“去了还没回来”。"
+time_limit = 10.5
+speed_boost = 22.0
+knockback = 32.0
+gold_reward = 40
+computed_power = "chain_len * 16 + speed_boost * 1.2 + knockback * 0.6"
+
+# --- Zone 3 & Hidden Zone 4: 5-Link Boss Gates (Tier 3 · 6 nodes incl. 1 trap) ---
+
+[[puzzle]]
+id = "shg7_t3_if_clause"
+name = "主将从现 · 雨天居家"
+pack_id = "sh_g7_en"
+pack_label = "上海初一英语语法"
+tier = 3
+level = 3
+rarity = "epic"
+element = "ember"
+chain_len = 5
+prompt = "5连线 Boss门 · 如果明天下雨，我就待在家"
+nodes = ["If it", "rains", "will rain", "tomorrow,", "I will", "stay home"]
+answer_chain = ["If it", "rains", "tomorrow,", "I will", "stay home"]
+hint = "if 条件状语从句“主将从现”：从句用一般现在时 rains，主句用 will！"
+time_limit = 12.0
+speed_boost = 28.0
+knockback = 42.0
+gold_reward = 65
+computed_power = "chain_len * 16 + speed_boost * 1.2 + knockback * 0.6"
+
+[[puzzle]]
+id = "shg7_t3_passive_past"
+name = "过去被动 · 古桥落成"
+pack_id = "sh_g7_en"
+pack_label = "上海初一英语语法"
+tier = 3
+level = 3
+rarity = "epic"
+element = "volt"
+chain_len = 5
+prompt = "5连线 Boss门 · 这座桥建于2020年"
+nodes = ["The bridge", "was", "built", "build", "in", "2020"]
+answer_chain = ["The bridge", "was", "built", "in", "2020"]
+hint = "一般过去时被动语态：was/were + 动词过去分词 built！"
+time_limit = 12.0
+speed_boost = 28.0
+knockback = 42.0
+gold_reward = 65
+computed_power = "chain_len * 16 + speed_boost * 1.2 + knockback * 0.6"
+
+[[puzzle]]
+id = "shg7_t3_obj_clause"
+name = "宾语从句 · 陈述语序"
+pack_id = "sh_g7_en"
+pack_label = "上海初一英语语法"
+tier = 3
+level = 3
+rarity = "epic"
+element = "ember"
+chain_len = 5
+prompt = "5连线 Boss门 · 他问我当时住在哪里"
+nodes = ["He asked", "me", "where", "I lived", "did I live", "then"]
+answer_chain = ["He asked", "me", "where", "I lived", "then"]
+hint = "宾语从句必须用陈述语序 where I lived，禁止用疑问语序 did I live！"
+time_limit = 12.0
+speed_boost = 28.0
+knockback = 42.0
+gold_reward = 65
+computed_power = "chain_len * 16 + speed_boost * 1.2 + knockback * 0.6"
+
+[[puzzle]]
+id = "shg7_t3_too_to"
+name = "too...to · 太小不能开"
+pack_id = "sh_g7_en"
+pack_label = "上海初一英语语法"
+tier = 3
+level = 3
+rarity = "epic"
+element = "frost"
+chain_len = 5
+prompt = "5连线 Boss门 · 她太小了不能开车"
+nodes = ["She is", "too", "young", "to", "drive", "driving"]
+answer_chain = ["She is", "too", "young", "to", "drive"]
+hint = "固定句型 too + adj. + to do sth.（to 后必须用动词原形 drive）。"
+time_limit = 12.0
+speed_boost = 28.0
+knockback = 42.0
+gold_reward = 65
+computed_power = "chain_len * 16 + speed_boost * 1.2 + knockback * 0.6"
+
+[[puzzle]]
+id = "shg7_t3_since_perf"
+name = "since 完成时 · 自2022起"
+pack_id = "sh_g7_en"
+pack_label = "上海初一英语语法"
+tier = 3
+level = 3
+rarity = "epic"
+element = "volt"
+chain_len = 5
+prompt = "5连线 Boss门 · 自2022年起我一直住在这里"
+nodes = ["I have", "lived", "here", "since", "for", "2022"]
+answer_chain = ["I have", "lived", "here", "since", "2022"]
+hint = "since 接过去时间点（2022）；for 接时间段（for 4 years）。"
+time_limit = 12.0
+speed_boost = 28.0
+knockback = 42.0
+gold_reward = 65
+computed_power = "chain_len * 16 + speed_boost * 1.2 + knockback * 0.6"
+
+[[puzzle]]
+id = "shg7_t3_not_only"
+name = "not only...but also · 才勤兼备"
+pack_id = "sh_g7_en"
+pack_label = "上海初一英语语法"
+tier = 3
+level = 3
+rarity = "epic"
+element = "astral"
+chain_len = 5
+prompt = "5连线 星穹门 · 他既聪明又勤奋"
+nodes = ["He is", "not only", "smart", "but also", "and also", "hardworking"]
+answer_chain = ["He is", "not only", "smart", "but also", "hardworking"]
+hint = "固定搭配 not only... but also...，不能误写成 and also！"
+time_limit = 12.0
+speed_boost = 28.0
+knockback = 42.0
+gold_reward = 65
+computed_power = "chain_len * 16 + speed_boost * 1.2 + knockback * 0.6"
+
+# ============================================================================
+# PACK 2: toefl_vocab — 托福高频词链（4 题跨学科即插即用演示库）
+# ============================================================================
+
+[[puzzle]]
+id = "toefl_t1_ubiquitous"
+name = "TOEFL · ubiquitous 同义链"
+pack_id = "toefl_vocab"
+pack_label = "TOEFL 高频词链"
+tier = 1
+level = 1
+rarity = "common"
+element = "astral"
+chain_len = 3
+prompt = "TOEFL 3连线 · 连出 ubiquitous（无处不在）的同义链"
+nodes = ["ubiquitous", "everywhere", "scarce", "omnipresent"]
+answer_chain = ["ubiquitous", "everywhere", "omnipresent"]
+hint = "ubiquitous = omnipresent = everywhere；scarce 是反义词“稀缺的”。"
+time_limit = 9.0
+speed_boost = 16.0
+knockback = 24.0
+gold_reward = 25
+computed_power = "chain_len * 16 + speed_boost * 1.2 + knockback * 0.6"
+
+[[puzzle]]
+id = "toefl_t1_ephemeral"
+name = "TOEFL · ephemeral 同义链"
+pack_id = "toefl_vocab"
+pack_label = "TOEFL 高频词链"
+tier = 1
+level = 1
+rarity = "common"
+element = "frost"
+chain_len = 3
+prompt = "TOEFL 3连线 · 连出 ephemeral（短暂的）的同义链"
+nodes = ["ephemeral", "short-lived", "eternal", "fleeting"]
+answer_chain = ["ephemeral", "short-lived", "fleeting"]
+hint = "ephemeral = fleeting = short-lived（转瞬即逝的）；eternal 是“永恒的”。"
+time_limit = 9.0
+speed_boost = 16.0
+knockback = 24.0
+gold_reward = 25
+computed_power = "chain_len * 16 + speed_boost * 1.2 + knockback * 0.6"
+
+[[puzzle]]
+id = "toefl_t2_mitigate"
+name = "TOEFL · mitigate 学术表达"
+pack_id = "toefl_vocab"
+pack_label = "TOEFL 高频词链"
+tier = 2
+level = 2
+rarity = "rare"
+element = "ember"
+chain_len = 4
+prompt = "TOEFL 4连线 · 这项政策有效缓解了风险"
+nodes = ["The policy", "effectively", "mitigated", "aggravated", "the risk"]
+answer_chain = ["The policy", "effectively", "mitigated", "the risk"]
+hint = "mitigate = 缓解/减轻；aggravate 意思相反是“恶化、加剧”。"
+time_limit = 10.5
+speed_boost = 22.0
+knockback = 32.0
+gold_reward = 40
+computed_power = "chain_len * 16 + speed_boost * 1.2 + knockback * 0.6"
+
+[[puzzle]]
+id = "toefl_t3_corroborate"
+name = "TOEFL · corroborate 学术表达"
+pack_id = "toefl_vocab"
+pack_label = "TOEFL 高频词链"
+tier = 3
+level = 3
+rarity = "epic"
+element = "astral"
+chain_len = 5
+prompt = "TOEFL 5连线 Boss门 · 新数据进一步证实了该假说"
+nodes = ["The new", "data", "further", "corroborated", "refuted", "the hypothesis"]
+answer_chain = ["The new", "data", "further", "corroborated", "the hypothesis"]
+hint = "corroborate = 确证/证实；refute 是反义词“反驳”。"
+time_limit = 12.0
+speed_boost = 28.0
+knockback = 42.0
+gold_reward = 65
+computed_power = "chain_len * 16 + speed_boost * 1.2 + knockback * 0.6"
+
+# ============================================================================
+# PACK 3: sh_dialect — 上海话魔都生存考（4 题跨学科即插即用演示库）
+# ============================================================================
+
+[[puzzle]]
+id = "shd_t1_thanks"
+name = "上海话 · 谢谢侬再会"
+pack_id = "sh_dialect"
+pack_label = "上海话魔都生存考"
+tier = 1
+level = 1
+rarity = "common"
+element = "astral"
+chain_len = 3
+prompt = "上海话 3连线 · 谢谢你，再见！（躲开非沪语词！）"
+nodes = ["谢谢", "侬", "您", "再会"]
+answer_chain = ["谢谢", "侬", "再会"]
+hint = "地道上海话称“你”为“侬”（nong），告别常说“再会”！"
+time_limit = 9.0
+speed_boost = 16.0
+knockback = 24.0
+gold_reward = 25
+computed_power = "chain_len * 16 + speed_boost * 1.2 + knockback * 0.6"
+
+[[puzzle]]
+id = "shd_t1_tomorrow"
+name = "上海话 · 明朝夜里会"
+pack_id = "sh_dialect"
+pack_label = "上海话魔都生存考"
+tier = 1
+level = 1
+rarity = "common"
+element = "volt"
+chain_len = 3
+prompt = "上海话 3连线 · 明天晚上见"
+nodes = ["明朝", "夜里", "明天", "会"]
+answer_chain = ["明朝", "夜里", "会"]
+hint = "沪语里“明天”叫“明朝”（ming zao），“晚上”叫“夜里”。"
+time_limit = 9.0
+speed_boost = 16.0
+knockback = 24.0
+gold_reward = 25
+computed_power = "chain_len * 16 + speed_boost * 1.2 + knockback * 0.6"
+
+[[puzzle]]
+id = "shd_t2_dinner"
+name = "上海话 · 吃过夜饭伐"
+pack_id = "sh_dialect"
+pack_label = "上海话魔都生存考"
+tier = 2
+level = 2
+rarity = "rare"
+element = "frost"
+chain_len = 4
+prompt = "上海话 4连线 · 你吃过晚饭了吗？"
+nodes = ["侬", "夜饭", "吃过了", "晚饭", "伐？"]
+answer_chain = ["侬", "夜饭", "吃过了", "伐？"]
+hint = "上海话“晚饭”叫“夜饭”，句尾疑问助词用“伐”（va）！"
+time_limit = 10.5
+speed_boost = 22.0
+knockback = 32.0
+gold_reward = 40
+computed_power = "chain_len * 16 + speed_boost * 1.2 + knockback * 0.6"
+
+[[puzzle]]
+id = "shd_t3_shengjian"
+name = "上海话 · 生煎老灵额"
+pack_id = "sh_dialect"
+pack_label = "上海话魔都生存考"
+tier = 3
+level = 3
+rarity = "epic"
+element = "ember"
+chain_len = 5
+prompt = "上海话 5连线 Boss门 · 这只生煎馒头味道好极了！"
+nodes = ["搿只", "生煎馒头", "味道", "老灵额", "特别好", "呀！"]
+answer_chain = ["搿只", "生煎馒头", "味道", "老灵额", "呀！"]
+hint = "“搿只”=这只，“老灵额”=特别赞/好极了，魔都通关暗号！"
+time_limit = 12.0
+speed_boost = 28.0
+knockback = 42.0
+gold_reward = 65
+computed_power = "chain_len * 16 + speed_boost * 1.2 + knockback * 0.6"

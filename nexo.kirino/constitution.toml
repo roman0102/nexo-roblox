@@ -1,0 +1,57 @@
+# Nexo — Universal Knowledge-Chain Runner Constitution (E01 / E02 / E03)
+# 通用知识连线逃亡宪法：题库与圣物预算红线（E01）、元素破门克制（E02）、圣物拆解防刷金（E03）。
+
+[elements]
+types = ["volt", "frost", "ember", "astral"]
+
+[[elements.relations]]
+attacker = "volt"
+defender = "frost"
+multiplier = 1.5
+priority = 1
+
+[[elements.relations]]
+attacker = "frost"
+defender = "ember"
+multiplier = 1.5
+priority = 1
+
+[[elements.relations]]
+attacker = "ember"
+defender = "volt"
+multiplier = 1.5
+priority = 1
+
+[[elements.relations]]
+attacker = "astral"
+defender = "*"
+multiplier = 1.35
+priority = 5
+
+[formulas]
+rarity_weight = { common = 1.0, rare = 1.35, epic = 1.75, mythic = 2.2 }
+puzzle_budget = "tier * 36 * rarity_weight[rarity] + chain_len * 18"
+relic_budget = "tier * 30 * rarity_weight[rarity] + cost * 0.42"
+chase_speed_curve = "24 + level * 5.5"
+
+[[invariants]]
+id = "no_overbudget_puzzle"
+scope = "entity.puzzle"
+expr = "computed_power <= puzzle_budget * 1.10"
+severity = "error"
+message = "Puzzle burst/reward power exceeds tier & chain_len budget ceiling by >10%"
+
+[[invariants]]
+id = "no_overbudget_relic"
+scope = "entity.relic"
+expr = "computed_power <= relic_budget * 1.10"
+severity = "error"
+message = "Runner relic power exceeds tier/cost budget ceiling by >10%"
+
+[[invariants]]
+id = "no_infinite_gold_loop"
+scope = "mechanics"
+check = "egglog.acyclic_positive_gain"
+resources = ["gold", "dust", "charge", "stamina"]
+severity = "error"
+message = "Economy workshop contains a net-positive infinite gold/resource exploit loop"

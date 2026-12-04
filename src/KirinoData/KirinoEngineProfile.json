@@ -1,0 +1,41 @@
+{
+  "genre": "action_roguelike",
+  "camera_style": "third_person_3d",
+  "character_style": "stylized_3d_model",
+  "combat_loop": "realtime_action",
+  "map_scope": "connected_zones",
+  "focal_length_mm": 38.0,
+  "camera_pitch_deg": -14.0,
+  "aperture_fstop": 4.0,
+  "texture_filter": "Trilinear (smooth PBR / Cel-shaded)",
+  "use_mipmaps": true,
+  "sprite_material": "Stylized3DCelMaterial (SkeletalMesh + WeaponSocket)",
+  "required_ue_plugins": [
+    "EnhancedInput"
+  ],
+  "required_ue_modules": [
+    "Core",
+    "CoreUObject",
+    "Engine",
+    "InputCore",
+    "EnhancedInput",
+    "CinematicCamera",
+    "UMG",
+    "Slate",
+    "SlateCore"
+  ],
+  "cook_directories": [
+    "/Game/KirinoData",
+    "/Game/Portraits",
+    "/Game/Characters",
+    "/Game/Enemies",
+    "/Game/Audio"
+  ],
+  "recommended_game_mode": "AKirinoActionGameMode (Real-Time Top-Down + Relic Mechanics + Wave Spawner)",
+  "quality_guardrails": [
+    "NEVER hardcode story dialogue, item stats, or boss numbers in engine code — always read from Kirino DataTables.",
+    "NEVER substitute raw primitive colored cubes for real environments — plan level sightlines and use cohesive stylized assets.",
+    "Run `kirino audit-engine` (E05) BEFORE sync and AFTER packaging standalone builds to guarantee 0 missing assets.",
+    "Use SkeletalMesh with 360-degree turn animations, weapon sockets, and cohesive stylized cel/PBR shading matching the environment."
+  ]
+}

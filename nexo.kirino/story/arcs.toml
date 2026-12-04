@@ -1,0 +1,60 @@
+# Nexo Temple Run Zone Progression & Hidden Astral Sanctum True Ending (E04 Bounded BFS)
+
+[world_init]
+actors = { runner = "alive", syntax_titan = "alive" }
+stats = { combo_peak = 0, gates_broken = 0 }
+flags = []
+items_owned = []
+
+[[node]]
+id = "z1_neon_temple"
+title = "Zone 1 · 霓虹神殿入口（3连线门）"
+choice_label = "冲入霓虹神殿"
+requires = ["actors.runner == 'alive'"]
+effects = ["flags += 'zone_1_cleared'", "stats.gates_broken += 3"]
+
+[[node.dialogue]]
+speaker = "aria_guide"
+text = "暗影巨兽苏醒了！快用 3 连线符文轰碎前方的霓虹激光门！"
+
+[[node]]
+id = "z2_clockwork_hall"
+title = "Zone 2 · 钟楼回廊（4连线门）"
+choice_label = "突入钟楼回廊"
+requires = ["flags.contains('zone_1_cleared')"]
+effects = [
+  "flags += 'zone_2_cleared'",
+  "items_owned += 'astral_seal'",
+  "stats.gates_broken += 3"
+]
+
+[[node.dialogue]]
+speaker = "aria_guide"
+text = "霓虹守望者在逼近！4 连线激光门已升起，躲开陷阱符文拿走星穹圣印！"
+
+[[node]]
+id = "z3_abyss_bridge"
+title = "Zone 3 · 深渊断桥（5连线 Boss 门 · 常规逃脱）"
+choice_label = "冲破深渊断桥"
+requires = ["flags.contains('zone_2_cleared')"]
+effects = ["flags += 'standard_escape_cleared'", "stats.gates_broken += 3"]
+
+[[node.dialogue]]
+speaker = "syntax_titan"
+text = "吼——！五连线终极封印降临，写错一个词就留在这里吧！"
+
+[[node]]
+id = "z4_hidden_astral_sanctum"
+title = "Hidden Zone 4 · 星穹语源圣殿（隐藏真结局）"
+choice_label = "激活星穹圣印·终极冲刺"
+hidden = true
+requires = [
+  "flags.contains('standard_escape_cleared')",
+  "items_owned.contains('astral_seal')",
+  "actors.runner == 'alive'"
+]
+effects = ["flags += 'true_ending_unlocked'"]
+
+[[node.dialogue]]
+speaker = "aria_guide"
+text = "星穹语源圣印共鸣成功！欢迎进入隐藏极速圣殿——冲向真结局！"

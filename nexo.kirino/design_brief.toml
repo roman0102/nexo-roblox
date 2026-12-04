@@ -1,0 +1,16 @@
+# Kirino Go Pre-Production Design Brief (Grill-Me Blueprint)
+# Drives one-click UE5 / Godot sync, camera & rendering presets, and AI agent prompts.
+
+genre = "action_roguelike"
+reference_games = [
+    "Temple Run",
+    "Evade",
+    "99 Nights in the Forest",
+]
+camera_style = "third_person_3d"
+character_style = "stylized_3d_model"
+combat_loop = "realtime_action"
+map_scope = "connected_zones"
+engine_target = "roblox"
+engine_project_path = "/home/antigravity/roman0102/nexo-roblox/default.project.json"
+art_notes = "Dark neon ancient temple ruins (deep indigo night sky, glowing obsidian 3-lane track, element-colored laser CAPTCHA gates, blazing Shadow Titan pursuer, clean de-spreadsheet HUD with 3-to-5-link rune swipe pad and post-run mistake review)."

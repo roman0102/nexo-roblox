@@ -1,0 +1,25 @@
+# Nexo Relic Workshop Economy Guard (E03 egglog infinite-gold prover)
+# Safe default: craft/buy relic (100 gold) -> dismantle refund (70 gold + 1 dust) = net -30 gold.
+# Tip / 试试看: Change dismantle_relic_refund produces.gold from 70 to 110 and run `kirino verify`
+# to watch egglog prove and block the infinite gold exploit loop in <10 ms!
+
+[[mechanic]]
+id = "craft_relic_purchase"
+consumes = { gold = 100 }
+produces = { event = "relic_acquired", relic_token = 1 }
+
+[[mechanic]]
+id = "dismantle_relic_refund"
+when = { event = "relic_acquired" }
+consumes = { relic_token = 1 }
+produces = { gold = 70, dust = 1 }
+
+[[mechanic]]
+id = "forge_overdrive_tonic"
+consumes = { dust = 2, gold = 40 }
+produces = { charge = 1 }
+
+[[mechanic]]
+id = "activate_overdrive_burst"
+consumes = { charge = 1 }
+produces = { stamina = 2 }

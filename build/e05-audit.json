@@ -1,0 +1,88 @@
+{
+  "project_name": "nexo",
+  "engine_detected": "roblox",
+  "pass_count": 10,
+  "warn_count": 1,
+  "fail_count": 0,
+  "overall_passed": true,
+  "checks": [
+    {
+      "id": "e05_core_gate",
+      "phase": "pre_sync",
+      "status": "pass",
+      "title": "Core Compiler Gate (E01–E04)",
+      "detail": "0 errors across 36 entities, 4 mechanics, 4 story nodes (5 states verified)."
+    },
+    {
+      "id": "e05_identifier_safety",
+      "phase": "pre_sync",
+      "status": "pass",
+      "title": "Engine-Safe Identifiers & RowNames",
+      "detail": "Project name, entity IDs, and story node IDs are clean ASCII identifiers."
+    },
+    {
+      "id": "e05_story_item_refs",
+      "phase": "pre_sync",
+      "status": "pass",
+      "title": "Story ↔ Item Cross-Table Integrity",
+      "detail": "All 1 story-referenced item(s) exist in `entities/`."
+    },
+    {
+      "id": "e05_speaker_coverage",
+      "phase": "pre_sync",
+      "status": "pass",
+      "title": "Dialogue Speaker ↔ Character Card Coverage",
+      "detail": "All 2 dialogue speaker(s) match registered character cards."
+    },
+    {
+      "id": "e05_roblox_rojo_config",
+      "phase": "engine_preflight",
+      "status": "pass",
+      "title": "Rojo Project & ReplicatedStorage.KirinoData Mount",
+      "detail": "`default.project.json` (Rojo (Nexo)) mounts `ReplicatedStorage.KirinoData` cleanly."
+    },
+    {
+      "id": "e05_roblox_luau_parity",
+      "phase": "engine_preflight",
+      "status": "pass",
+      "title": "Strict Luau Types, Frozen DB & Server Guard Parity",
+      "detail": "`KirinoTypes.luau`, `KirinoDB.luau` (`table.freeze`), and `KirinoServerGuard.luau` match live Kirino Go source (36 entities, 4 mechanics, 4 story nodes, 4 element relations)."
+    },
+    {
+      "id": "e05_roblox_skill_guard",
+      "phase": "engine_preflight",
+      "status": "pass",
+      "title": "Roblox Studio MCP / AI Agent Rule-Guard Skill",
+      "detail": "`/home/antigravity/roman0102/nexo-roblox/src/KirinoData/KIRINO_ROBLOX_SKILL.md` is present to lock AI agents to Server-Authoritative `KirinoDB`."
+    },
+    {
+      "id": "e05_roblox_server_wiring",
+      "phase": "engine_preflight",
+      "status": "pass",
+      "title": "Server-Authoritative KirinoDB & Anti-Cheat Wiring",
+      "detail": "2 server script(s) consume `KirinoDB` / `KirinoServerGuard` safely (e.g. `GameServer.server.luau`); 0 client anti-cheat violations."
+    },
+    {
+      "id": "e05_build_rbxl",
+      "phase": "post_build",
+      "status": "pass",
+      "title": "Roblox Place / Model Bundle (.rbxl / .rbxlx)",
+      "detail": "Found 1 Roblox bundle(s) (e.g. `Nexo.rbxl`)."
+    },
+    {
+      "id": "e05_build_size",
+      "phase": "post_build",
+      "status": "pass",
+      "title": "Roblox Place Footprint Sanity",
+      "detail": "Roblox place artifact size: 0.06 MiB (within 100 MiB Roblox upload budget)."
+    },
+    {
+      "id": "e05_build_roblox_logs",
+      "phase": "post_build",
+      "status": "warn",
+      "title": "Roblox Playtest / Studio Console Log Scan",
+      "detail": "No Studio Playtest `.log` file found in `--build-dir` or `logs/` yet.",
+      "fix_hint": "Run a live Playtest via Roblox Studio Built-in MCP (or Studio Output) and save `playtest.log` into `--build-dir` for full E05 runtime verification."
+    }
+  ]
+}

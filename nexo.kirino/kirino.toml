@@ -1,0 +1,9 @@
+[project]
+name = "nexo"
+schema_version = "0.2"
+
+[export.roblox]
+out_dir = "./dist/roblox"
+
+[export.json]
+out_dir = "./dist/json"

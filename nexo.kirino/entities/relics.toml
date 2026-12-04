@@ -1,0 +1,79 @@
+# Runner Relics (E01 relic_budget guarded & E03 anti-dupe workshop guarded)
+
+[[relic]]
+id = "chrono_hourglass"
+name = "时停沙漏 · Chrono Hourglass"
+tier = 1
+level = 1
+cost = 80
+rarity = "common"
+element = "frost"
+base_power = 54
+slowmo_bonus = 2.0
+desc = "验证码破门时间窗额外延长 +2.0 秒"
+computed_power = "base_power * 1.08"
+
+[[relic]]
+id = "aegis_glyph"
+name = "语源护盾 · Aegis Glyph"
+tier = 1
+level = 1
+cost = 100
+rarity = "common"
+element = "volt"
+base_power = 62
+shield_charges = 1
+desc = "每局自动抵挡 1 次连线失误，免受减速与追兵突进"
+computed_power = "base_power * 1.08"
+
+[[relic]]
+id = "combo_magnet"
+name = "连击磁铁 · Combo Magnet"
+tier = 2
+level = 2
+cost = 150
+rarity = "rare"
+element = "ember"
+base_power = 115
+gold_bonus_pct = 25
+desc = "破门成功与拾取金币额外获得 +25% 符文币"
+computed_power = "base_power * 1.08"
+
+[[relic]]
+id = "thunder_greaves"
+name = "雷光破门靴 · Thunder Greaves"
+tier = 2
+level = 2
+cost = 160
+rarity = "rare"
+element = "volt"
+base_power = 122
+speed_bonus = 6.0
+desc = "连线破门时额外触发 +6 极速冲刺倍率"
+computed_power = "base_power * 1.08"
+
+[[relic]]
+id = "shockwave_core"
+name = "震荡核心 · Shockwave Core"
+tier = 3
+level = 3
+cost = 220
+rarity = "epic"
+element = "ember"
+base_power = 195
+knockback_bonus = 14.0
+desc = "破门冲击波额外将暗影巨兽震退 +14 米"
+computed_power = "base_power * 1.08"
+
+[[relic]]
+id = "astral_seal"
+name = "星穹语源圣印 · Astral Seal"
+tier = 3
+level = 3
+cost = 260
+rarity = "mythic"
+element = "astral"
+base_power = 240
+unlock_sanctum = true
+desc = "蕴含语源之力的圣印，集齐后可开启隐藏第 4 段「星穹语源圣殿」真结局"
+computed_power = "base_power * 1.08"

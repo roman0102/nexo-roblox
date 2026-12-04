@@ -1,0 +1,47 @@
+# Cast & Pursuers (registered character cards for E05 dialogue coverage & runtime stats)
+
+[[character]]
+id = "aria_guide"
+name = "艾莉娅 · 符文领航员"
+role = "guide"
+level = 1
+rarity = "rare"
+element = "astral"
+base_power = 60
+computed_power = "base_power * 1.0"
+
+[[character]]
+id = "shadow_hound"
+name = "暗影猎犬 · Shadow Hound"
+role = "pursuer"
+zone = 1
+level = 1
+rarity = "common"
+element = "frost"
+chase_speed = 24.0
+base_power = 70
+computed_power = "base_power * 1.0"
+
+[[character]]
+id = "prism_warden"
+name = "霓虹守望者 · Prism Warden"
+role = "pursuer"
+zone = 2
+level = 2
+rarity = "rare"
+element = "ember"
+chase_speed = 29.0
+base_power = 115
+computed_power = "base_power * 1.0"
+
+[[character]]
+id = "syntax_titan"
+name = "语源暗影巨兽 · Syntax Titan"
+role = "boss_pursuer"
+zone = 3
+level = 3
+rarity = "mythic"
+element = "volt"
+chase_speed = 34.0
+base_power = 185
+computed_power = "base_power * 1.0"
