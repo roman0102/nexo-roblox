@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nexo — 知识连线逃亡 · 3D WebGL Beta (Kirino Go v0.5.0)</title>
+  <meta name="description" content="Nexo：把任何知识库变成神庙逃亡里的 3–5 连线救命验证码！内置上海初一英语语法、TOEFL 高频词链、上海话生存考，由 Kirino Go v0.5.0 确定性规则编译器驱动。" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game-canvas" aria-label="Nexo 3D Neon Temple Runner"></canvas>
+    <div id="danger-vignette" aria-hidden="true"></div>
+
+    <!-- Top Floating Feedback Toast -->
+    <div id="feedback-toast" class="feedback-toast hidden" role="status" aria-live="polite">
+      <div id="feedback-title" class="feedback-title"></div>
+      <div id="feedback-sub" class="feedback-sub"></div>
+    </div>
+
+    <!-- In-Run Minimalist Chase HUD -->
+    <header id="run-hud" class="run-hud hidden">
+      <div class="hud-left">
+        <div id="hud-zone" class="hud-zone">ZONE 1 · 霓虹神殿入口</div>
+        <div id="hud-progress" class="hud-progress">破门 0/9 · 0m</div>
+      </div>
+
+      <div class="hud-center">
+        <div class="chase-bar-shell">
+          <div id="chase-bar-fill" class="chase-bar-fill" style="width: 58%"></div>
+          <span class="chase-icon-titan" title="暗影巨兽">👹</span>
+          <span id="chase-runner-dot" class="chase-runner-dot" style="left: 58%">🏃</span>
+        </div>
+        <div id="hud-chase-text" class="hud-chase-text">暗影巨兽距离：42m</div>
+      </div>
+
+      <div class="hud-right">
+        <span id="hud-combo" class="hud-pill">🔥 x0</span>
+        <span id="hud-shield" class="hud-pill">🛡️ 0</span>
+        <span id="hud-gold" class="hud-pill hud-pill-gold">🪙 120</span>
+        <button id="btn-mute-run" class="hud-icon-btn" type="button" title="音效开关">🔊</button>
+        <button id="btn-abort-run" class="hud-exit-btn" type="button">退出</button>
+      </div>
+    </header>
+
+    <!-- Mobile / Touch Lane Controls (only visible during open track running) -->
+    <div id="touch-controls" class="touch-controls hidden">
+      <div class="touch-left-group">
+        <button id="btn-lane-left" class="touch-btn" type="button" aria-label="向左换道">◀</button>
+        <button id="btn-lane-right" class="touch-btn" type="button" aria-label="向右换道">▶</button>
+      </div>
+      <button id="btn-lane-jump" class="touch-btn touch-btn-jump" type="button" aria-label="跳跃">▲ 跳跃</button>
+    </div>
+
+    <!-- Interactive 3-to-5-Node CAPTCHA Swipe/Tap Rune Pad -->
+    <section id="captcha-pad" class="captcha-pad hidden" aria-label="知识验证码连线盘">
+      <div class="captcha-timer-track">
+        <div id="captcha-timer-fill" class="captcha-timer-fill"></div>
+      </div>
+      <div class="captcha-header">
+        <span id="captcha-badge" class="captcha-badge">⚡ 雷电 · 3连线</span>
+        <div id="captcha-prompt" class="captcha-prompt"></div>
+      </div>
+      <div class="captcha-preview-row">
+        <div id="captcha-preview" class="captcha-preview">按住拖拽一笔划连线，或依次点击词块（自动提交）</div>
+        <button id="btn-captcha-clear" class="captcha-clear-btn" type="button">↺ 重连</button>
+      </div>
+      <div id="captcha-stage" class="captcha-stage">
+        <svg id="captcha-svg" class="captcha-svg" aria-hidden="true"></svg>
+        <div id="captcha-nodes" class="captcha-nodes"></div>
+      </div>
+    </section>
+
+    <!-- Sanctuary Lobby Overlay -->
+    <main id="lobby-overlay" class="lobby-overlay">
+      <div class="lobby-card">
+        <div class="lobby-top">
+          <div class="brand-lockup">
+            <h1 class="brand-title">NEXO</h1>
+            <span class="brand-sub">通用知识连线逃亡 · 3D WebGL Beta</span>
+          </div>
+          <div class="lobby-top-right">
+            <div id="lobby-wallet" class="wallet-chip">🪙 120 符文币 · ✨ 0 星尘</div>
+            <button id="btn-mute-lobby" class="hud-icon-btn" type="button" title="音效开关">🔊</button>
+          </div>
+        </div>
+
+        <p class="lobby-desc">
+          同一份 <code>nexo.kirino</code> 单一真源直编（<strong>Kirino Go v0.5.0 · E01–E05 零误差</strong>）——
+          按 <code>A/D</code> 或 <code>←/→</code> 换 3 跑道，<code>Space</code> 跳激光栏，临门触发子弹时间，<strong>一笔划或点击连出正确 3~5 词块</strong>轰碎激光门！
+        </p>
+
+        <div id="pack-grid" class="pack-grid" role="radiogroup" aria-label="选择知识题库"></div>
+
+        <div class="lobby-actions">
+          <button id="btn-start-run" class="btn-primary" type="button">▶ 开始逃亡 · START ESCAPE</button>
+          <button id="btn-open-workshop" class="btn-secondary" type="button">🔮 圣物工坊（E03 防刷金）</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- E03 Relic Workshop Modal -->
+    <div id="workshop-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="符文圣物工坊">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title">🔮 符文圣物工坊</h2>
+            <p class="modal-sub">全部数值由 <code>KIRINO_DB</code> 锁定 · 拆解严格返还 70% 金币 + 1 星尘（E03 egglog 证明零刷金永动机）</p>
+          </div>
+          <button id="btn-close-workshop" class="modal-close" type="button" aria-label="关闭">✕</button>
+        </div>
+        <div id="workshop-wallet" class="workshop-wallet">🪙 120 符文币 · ✨ 0 星尘</div>
+        <div id="relic-grid" class="relic-grid"></div>
+      </div>
+    </div>
+
+    <!-- Post-Run Settlement & Mistake Review Card -->
+    <div id="summary-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="逃亡结算与错题本">
+      <div class="modal-card summary-card">
+        <div id="summary-header" class="summary-header">✨ 逃出生天！</div>
+        <div id="summary-stats" class="summary-stats"></div>
+        <div class="review-heading">📖 本局逃亡错题回放卡</div>
+        <div id="review-list" class="review-list"></div>
+        <div class="summary-actions">
+          <button id="btn-replay" class="btn-primary" type="button">▶ 再逃一局</button>
+          <button id="btn-back-lobby" class="btn-secondary" type="button">📚 返回大厅 / 切换题库</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

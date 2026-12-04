@@ -4,4 +4,5 @@ __pycache__/
 *.rbxl.lock
 *.rbxlx.lock
 nexo.kirino/dist/
+web/node_modules/
 /tmp/

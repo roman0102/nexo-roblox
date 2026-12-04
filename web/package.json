@@ -1,0 +1,22 @@
+{
+  "name": "nexo-web-3d",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Nexo — Universal 3–5 Node CAPTCHA Knowledge-Chain 3D Runner (TypeScript + Three.js WebGL + TapTap Maker, powered by Kirino Go v0.5.0)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.174.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0",
+    "vite-plugin-singlefile": "^2.2.0"
+  }
+}
